@@ -2,6 +2,8 @@
 
 A production-grade internal wallet service for a gaming/loyalty platform, built with a **double-entry ledger architecture** ensuring complete auditability, concurrency safety, and idempotent transaction processing.
 
+> 🌐 **Live Demo:** [https://internet-wallet-service.onrender.com](https://internet-wallet-service.onrender.com)
+
 ## 🏗️ Tech Stack
 
 | Layer | Technology | Rationale |
@@ -104,7 +106,7 @@ docker-compose up --build
 
 **Top-up 100 Gold Coins:**
 ```bash
-curl -X POST http://localhost:3000/api/wallets/topup \
+curl -X POST https://internet-wallet-service.onrender.com/api/wallets/topup \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: unique-key-001" \
   -d '{
@@ -117,7 +119,7 @@ curl -X POST http://localhost:3000/api/wallets/topup \
 
 **Issue Bonus:**
 ```bash
-curl -X POST http://localhost:3000/api/wallets/bonus \
+curl -X POST https://internet-wallet-service.onrender.com/api/wallets/bonus \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: unique-key-002" \
   -d '{
@@ -130,7 +132,7 @@ curl -X POST http://localhost:3000/api/wallets/bonus \
 
 **Spend Credits:**
 ```bash
-curl -X POST http://localhost:3000/api/wallets/spend \
+curl -X POST https://internet-wallet-service.onrender.com/api/wallets/spend \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: unique-key-003" \
   -d '{
@@ -143,12 +145,26 @@ curl -X POST http://localhost:3000/api/wallets/spend \
 
 **Check Balance:**
 ```bash
-curl http://localhost:3000/api/wallets/user_1/balance
+curl https://internet-wallet-service.onrender.com/api/wallets/user_1/balance
 ```
 
 **Transaction History:**
 ```bash
-curl "http://localhost:3000/api/wallets/user_1/transactions?limit=10&offset=0"
+curl "https://internet-wallet-service.onrender.com/api/wallets/user_1/transactions?limit=10&offset=0"
+```
+
+**Idempotency Test (repeat the top-up with the same key):**
+```bash
+curl -X POST https://internet-wallet-service.onrender.com/api/wallets/topup \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: unique-key-001" \
+  -d '{
+    "userId": "user_1",
+    "assetTypeId": 1,
+    "amount": 100,
+    "description": "Purchased 100 Gold Coins"
+  }'
+# Returns cached response with "idempotent": true — no duplicate side effects
 ```
 
 ## 🔒 Concurrency Strategy
